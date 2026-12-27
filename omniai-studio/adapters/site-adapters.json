@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "adapters": {
+    "chatgpt": {
+      "name": "ChatGPT",
+      "match": [
+        "chatgpt.com",
+        "chat.openai.com"
+      ],
+      "inputSelectors": [
+        "#prompt-textarea",
+        "div[contenteditable='true'][id='prompt-textarea']",
+        "textarea[data-id='root']"
+      ],
+      "submitSelectors": [
+        "button[data-testid='send-button']",
+        "button[aria-label='Send prompt']"
+      ]
+    },
+    "gemini": {
+      "name": "Gemini",
+      "match": [
+        "gemini.google.com"
+      ],
+      "inputSelectors": [
+        "rich-textarea div[contenteditable='true']",
+        "div[contenteditable='true'][role='textbox']"
+      ],
+      "submitSelectors": [
+        "button[aria-label='Send message']",
+        "button.send-button"
+      ]
+    },
+    "claude": {
+      "name": "Claude",
+      "match": [
+        "claude.ai"
+      ],
+      "inputSelectors": [
+        "div[contenteditable='true'].ProseMirror",
+        "fieldset div[contenteditable='true']"
+      ],
+      "submitSelectors": [
+        "button[aria-label='Send Message']",
+        "button[aria-label='Send message']"
+      ]
+    },
+    "muse": {
+      "name": "Muse",
+      "match": [
+        "muse.ai",
+        "suno.com",
+        "udio.com"
+      ],
+      "inputSelectors": [
+        "textarea",
+        "div[contenteditable='true']"
+      ],
+      "submitSelectors": [
+        "button[type='submit']"
+      ]
+    }
+  }
+}
