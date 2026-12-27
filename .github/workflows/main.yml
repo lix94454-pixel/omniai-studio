@@ -1,31 +1,37 @@
-name: Build Desktop Installers (Windows & macOS)
+name: Build Windows Installer
 
 on:
   workflow_dispatch:
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            cmd: npm run dist:win
-          - os: macos-latest
-            cmd: npm run dist:mac
-
-    runs-on: ${{ matrix.os }}
-
+  build-windows:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: ${{ matrix.cmd }}
+      - name: Build Windows Installer
+        shell: bash
+        run: |
+          if [ -f "package.json" ]; then
+            APP_DIR="."
+          elif [ -f "omniai-studio/package.json" ]; then
+            APP_DIR="omniai-studio"
+          else
+            PKG=$(find . -maxdepth 3 -name "package.json" | head -n 1)
+            APP_DIR=$(dirname "$PKG")
+          fi
+          echo "Building in: $APP_DIR"
+          cd "$APP_DIR"
+          npm install
+          npm run dist:win
       - uses: actions/upload-artifact@v4
         with:
-          name: omniai-studio-${{ matrix.os }}
+          name: OmniAI-Studio-Windows-Installer
           path: |
             release/*.exe
-            release/*.dmg
+            omniai-studio/release/*.exe
+            **/release/*.exe
